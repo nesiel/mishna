@@ -47,7 +47,10 @@ export const fetchMishnahContent = async (chapter: number, mishnah: number): Pro
       }
     });
 
-    const json = JSON.parse(response.text || "{}");
+    // Clean potential markdown formatting from the response
+    const rawText = response.text || "{}";
+    const cleanedText = rawText.replace(/```json|```/g, '').trim();
+    const json = JSON.parse(cleanedText);
 
     if (!json.isValid) {
       throw new Error("Mishnah not found");
@@ -70,7 +73,7 @@ export const fetchMishnahContent = async (chapter: number, mishnah: number): Pro
       chapter,
       mishnah,
       text: "שגיאה בטעינת המשנה, אנא נסה שנית או בדוק את חיבור האינטרנט.",
-      explanation: "לא ניתן לטעון ביאור כרגע.",
+      explanation: "לא ניתן לטעון ביאור כרגע. וודא שמפתח ה-API מוגדר כראוי.",
       quiz: {
         question: "מה קרה?",
         options: ["תקלה טכנית", "אין אינטרנט", "המשנה לא קיימת", "כל התשובות נכונות"],

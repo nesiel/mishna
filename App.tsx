@@ -49,6 +49,11 @@ const App: React.FC = () => {
     }
   };
 
+  const handleJump = (newChapter: number, newMishnah: number) => {
+    setChapter(newChapter);
+    setMishnah(newMishnah);
+  };
+
   // Student Management
   const addStudent = (name: string) => {
     const newStudent: Student = {
@@ -93,6 +98,7 @@ const App: React.FC = () => {
                 loading={loading}
                 onNext={handleNext}
                 onPrev={handlePrev}
+                onJump={handleJump}
             />
             
             <QuizArea 
